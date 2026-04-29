@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Login | CRM PRO{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+
+<div class="form-card">
+
+<h2 style="text-align:center; margin-bottom:10px;">
+Admin Login
+</h2>
+
+<p style="
+text-align:center;
+color:#6b7280;
+margin-bottom:25px;">
+Login to access CRM Dashboard
+</p>
+
+<form method="POST">
+
+<input type="text"
+name="username"
+placeholder="Enter Username"
+required>
+
+<input type="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+<button type="submit">
+Login Now
+</button>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Contact | CRM PRO{% endblock %}
+
+{% block content %}
+
+<div class="center-box">
+
+<div class="form-card" style="max-width:700px;">
+
+<h2 style="
+text-align:center;
+margin-bottom:25px;">
+Update Contact
+</h2>
+
+<form method="POST">
+
+<input type="text"
+name="name"
+value="{{ contact.name }}"
+placeholder="Full Name"
+required>
+
+<input type="email"
+name="email"
+value="{{ contact.email }}"
+placeholder="Email Address"
+required>
+
+<input type="text"
+name="phone"
+value="{{ contact.number }}"
+placeholder="Phone Number"
+required>
+
+<textarea
+name="message"
+rows="5"
+placeholder="Message">{{ contact.message }}</textarea>
+
+<div style="
+display:flex;
+gap:15px;
+flex-wrap:wrap;">
+
+<button type="submit" class="btn">
+Update Contact
+</button>
+
+<a href="/admin/dashboard"
+class="btn"
+style="
+background:#6b7280;">
+Back
+</a>
+
+</div>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}

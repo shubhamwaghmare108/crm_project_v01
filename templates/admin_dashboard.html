@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | CRM PRO{% endblock %}
+
+{% block content %}
+
+<h2 style="margin-bottom:8px;">Admin Dashboard</h2>
+
+<p style="color:#6b7280; margin-bottom:25px;">
+Welcome {{ session.username }}
+</p>
+
+<!-- STATS -->
+<div class="stats">
+
+<div class="stat-card">
+<h3>Total Contacts</h3>
+<h1>{{ contacts|length }}</h1>
+</div>
+
+<div class="stat-card">
+<h3>Status</h3>
+<h1>Active</h1>
+</div>
+
+<div class="stat-card">
+<h3>User</h3>
+<h1>{{ session.username }}</h1>
+</div>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-card">
+
+<div style="
+padding:18px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #eee;
+flex-wrap:wrap;
+gap:12px;">
+
+<h3>Contact Records</h3>
+
+<input type="text"
+id="searchInput"
+placeholder="Search records..."
+style="
+padding:10px 14px;
+border:1px solid #d1d5db;
+border-radius:10px;">
+
+</div>
+
+{% if contacts %}
+
+<table id="dataTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Message</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for c in contacts %}
+<tr>
+
+<td>{{ c.id }}</td>
+<td>{{ c.name }}</td>
+<td>{{ c.email }}</td>
+<td>{{ c.number }}</td>
+<td>{{ c.message }}</td>
+
+<td>
+
+<a href="/admin/update/{{ c.id }}"
+class="action-btn edit-btn">
+Edit
+</a>
+
+<a href="/admin/delete/{{ c.id }}"
+class="action-btn delete-btn">
+Delete
+</a>
+
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+{% else %}
+
+<div style="
+padding:35px;
+text-align:center;
+color:#6b7280;">
+
+No contacts found.
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

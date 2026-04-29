@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | CRM PRO{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+<h1>Modern CRM for Smart Businesses</h1>
+
+<p>
+Capture leads, manage customer records,
+and grow faster using Flask + MySQL CRM.
+</p>
+
+</section>
+
+<div class="home-grid">
+
+<!-- LEFT -->
+<div class="card">
+
+<h2>Contact / Enroll Now</h2>
+
+<form method="POST" action="/contact">
+
+<input type="text"
+name="name"
+placeholder="Full Name"
+required>
+
+<input type="email"
+name="email"
+placeholder="Email Address"
+required>
+
+<input type="text"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<textarea
+name="message"
+rows="5"
+placeholder="Your Message"></textarea>
+
+<button type="submit">
+Submit Request
+</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT -->
+<div class="card">
+
+<h2>Why Choose CRM PRO?</h2>
+
+<div class="feature">⚡ Fast Lead Collection</div>
+<div class="feature">🔒 Secure Dashboard</div>
+<div class="feature">📊 Full CRUD Panel</div>
+<div class="feature">📝 Audit Logs</div>
+<div class="feature">📱 Responsive Design</div>
+
+</div>
+
+</div>
+
+{% endblock %}
